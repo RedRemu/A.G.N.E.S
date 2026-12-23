@@ -1,4 +1,9 @@
-"""Drift detectors: PSI, KL divergence, CUSUM and Page-Hinkley."""
+"""Drift detectors: PSI, KL divergence, CUSUM and Page-Hinkley.
+
+What it does: Watches the stream and raises an alert when something seems to have changed.
+Changed from v4.2: Moved, minus add_drift_detection_to_streaming, which nothing called.
+Why: PSI watches the inputs. CUSUM and Page-Hinkley watch the quality of the predictions.
+"""
 
 from __future__ import annotations
 
@@ -46,6 +51,7 @@ def compute_cusum_per_batch(
 
         transformed = series if direction == "increase" else -series
         baseline_mean, threshold = _sequential_threshold(transformed[:baseline_end])
+        # The allowance ignores small wobbles. Only a sustained shift builds up the score.
         allowance = threshold / 10.0
 
         cusum_scores = []
@@ -95,6 +101,8 @@ def compute_page_hinkley(stream_df, cfg, brier_col="HYBRID_rolling_brier", confi
         delta = threshold / 10.0
 
         ph_scores = []
+        # Page-Hinkley compares each value with the running mean, not a fixed baseline. Early on that
+        # mean rests on very few batches, which helps explain the false alarm at batch 9.
         cumulative = 0.0
         cumulative_min = 0.0
         running_mean = 0.0
@@ -142,6 +150,7 @@ def compute_psi(train_dist, test_dist, n_bins=10):
     train_pct = (train_counts + 1e-6) / (train_counts.sum() + n_bins * 1e-6)
     test_pct = (test_counts + 1e-6) / (test_counts.sum() + n_bins * 1e-6)
 
+    # Zero when both distributions match. Above 0.25 is the usual rule of thumb for a big shift.
     psi = np.sum((test_pct - train_pct) * np.log(test_pct / train_pct))
     return float(psi)
 

@@ -1,4 +1,11 @@
-"""Bayesian hyperparameter optimisation with Optuna."""
+"""Bayesian hyperparameter optimisation with Optuna.
+
+What it does: Tries settings for each model and keeps the one with the best cross-validated
+    AUC.
+Changed from v4.2: Moved unchanged.
+Why: Optuna uses earlier trials to choose the next one, so it needs fewer tries than a full
+    grid.
+"""
 
 from __future__ import annotations
 

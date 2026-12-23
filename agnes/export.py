@@ -1,4 +1,9 @@
-"""Model export and checkpoints."""
+"""Model export and checkpoints.
+
+What it does: Saves a small JSON model for the browser, and checkpoints of finished stages.
+Changed from v4.2: Moved unchanged, except that the student number was removed.
+Why: The website needs plain JSON because a browser cannot load Python model files.
+"""
 
 from __future__ import annotations
 

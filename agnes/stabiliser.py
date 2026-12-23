@@ -1,4 +1,10 @@
-"""Corrective tau/g search that lowers predicted instability."""
+"""Corrective tau/g search that lowers predicted instability.
+
+What it does: Adjusts tau and g step by step until the predicted risk drops below a target.
+Changed from v4.2: Moved unchanged.
+Why: It lowers the prediction of the model. That is not proof that a real grid would be
+    stable.
+"""
 
 from __future__ import annotations
 

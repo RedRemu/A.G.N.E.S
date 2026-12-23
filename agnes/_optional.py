@@ -1,4 +1,10 @@
-"""Optional dependencies, resolved once so the rest of the package stays clean."""
+"""Optional dependencies: LightGBM, Optuna and SHAP.
+
+What it does: Tries each import once and records whether it worked, for example HAS_SHAP.
+Changed from v4.2: Moved from lines 136-159 of v4.2. Missing packages now raise a warning
+    instead of a print.
+Why: Every other file can ask "is SHAP here?" without repeating the try/except.
+"""
 
 from __future__ import annotations
 

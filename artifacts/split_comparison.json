@@ -1,0 +1,173 @@
+{
+  "random": {
+    "hybrid": {
+      "accuracy": 0.9992,
+      "balanced_accuracy": 0.999,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "f1_unstable": 0.9994,
+      "precision_unstable": 0.9988,
+      "recall_unstable": 1.0,
+      "brier_score": 0.0004,
+      "log_loss": 0.0018,
+      "ece": 0.0007,
+      "tn": 4335,
+      "fp": 9,
+      "fn": 0,
+      "tp": 7656
+    },
+    "svm": {
+      "accuracy": 0.9992,
+      "balanced_accuracy": 0.999,
+      "roc_auc": 0.9999,
+      "pr_auc": 1.0,
+      "f1_unstable": 0.9993,
+      "precision_unstable": 0.9991,
+      "recall_unstable": 0.9996,
+      "brier_score": 0.0008,
+      "log_loss": 0.0048,
+      "ece": 0.0021,
+      "tn": 4337,
+      "fp": 7,
+      "fn": 3,
+      "tp": 7653
+    },
+    "conformal_coverage": 0.99925,
+    "fgsm_hybrid": [
+      {
+        "epsilon": 0.05,
+        "flip_rate": 0.0515,
+        "auc_after_attack": 0.9894,
+        "mean_perturbation_norm": 0.1116
+      },
+      {
+        "epsilon": 0.1,
+        "flip_rate": 0.1103,
+        "auc_after_attack": 0.9459,
+        "mean_perturbation_norm": 0.2233
+      }
+    ],
+    "fgsm_svm": [
+      {
+        "epsilon": 0.05,
+        "flip_rate": 0.1651,
+        "auc_after_attack": 0.9333,
+        "mean_perturbation_norm": 0.105
+      },
+      {
+        "epsilon": 0.1,
+        "flip_rate": 0.324,
+        "auc_after_attack": 0.7807,
+        "mean_perturbation_norm": 0.2099
+      }
+    ],
+    "stream": {
+      "n_batches": 120,
+      "batch_size": 100,
+      "HYBRID_phase_clean": {
+        "mean_auc": 0.9409,
+        "mean_ece": 0.077,
+        "mean_brier": 0.0734,
+        "mean_coverage": 0.9218
+      },
+      "HYBRID_phase_gradual": {
+        "mean_auc": 0.9199,
+        "mean_ece": 0.1089,
+        "mean_brier": 0.1057,
+        "mean_coverage": 0.8812
+      },
+      "HYBRID_phase_abrupt": {
+        "mean_auc": 0.8819,
+        "mean_ece": 0.1455,
+        "mean_brier": 0.1439,
+        "mean_coverage": 0.8303
+      }
+    }
+  },
+  "grouped": {
+    "hybrid": {
+      "accuracy": 0.973,
+      "balanced_accuracy": 0.9709,
+      "roc_auc": 0.9963,
+      "pr_auc": 0.9977,
+      "f1_unstable": 0.9785,
+      "precision_unstable": 0.9777,
+      "recall_unstable": 0.9793,
+      "brier_score": 0.0228,
+      "log_loss": 0.0986,
+      "ece": 0.0178,
+      "tn": 4308,
+      "fp": 168,
+      "fn": 156,
+      "tp": 7368
+    },
+    "svm": {
+      "accuracy": 0.969,
+      "balanced_accuracy": 0.9663,
+      "roc_auc": 0.996,
+      "pr_auc": 0.9976,
+      "f1_unstable": 0.9753,
+      "precision_unstable": 0.9738,
+      "recall_unstable": 0.9769,
+      "brier_score": 0.0231,
+      "log_loss": 0.0786,
+      "ece": 0.0079,
+      "tn": 4278,
+      "fp": 198,
+      "fn": 174,
+      "tp": 7350
+    },
+    "conformal_coverage": 0.973,
+    "fgsm_hybrid": [
+      {
+        "epsilon": 0.05,
+        "flip_rate": 0.097,
+        "auc_after_attack": 0.981,
+        "mean_perturbation_norm": 0.1615
+      },
+      {
+        "epsilon": 0.1,
+        "flip_rate": 0.217,
+        "auc_after_attack": 0.925,
+        "mean_perturbation_norm": 0.3231
+      }
+    ],
+    "fgsm_svm": [
+      {
+        "epsilon": 0.05,
+        "flip_rate": 0.1425,
+        "auc_after_attack": 0.9578,
+        "mean_perturbation_norm": 0.167
+      },
+      {
+        "epsilon": 0.1,
+        "flip_rate": 0.302,
+        "auc_after_attack": 0.8184,
+        "mean_perturbation_norm": 0.334
+      }
+    ],
+    "stream": {
+      "n_batches": 120,
+      "batch_size": 100,
+      "HYBRID_phase_clean": {
+        "mean_auc": 0.9301,
+        "mean_ece": 0.1114,
+        "mean_brier": 0.1032,
+        "mean_coverage": 0.8838
+      },
+      "HYBRID_phase_gradual": {
+        "mean_auc": 0.9283,
+        "mean_ece": 0.1209,
+        "mean_brier": 0.1118,
+        "mean_coverage": 0.8722
+      },
+      "HYBRID_phase_abrupt": {
+        "mean_auc": 0.8984,
+        "mean_ece": 0.2191,
+        "mean_brier": 0.1931,
+        "mean_coverage": 0.7582
+      }
+    }
+  },
+  "note": "Seed 42. Features and hyperparameters fixed to the published run (selected on the random split), then all models refitted."
+}

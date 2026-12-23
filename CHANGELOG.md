@@ -2,6 +2,22 @@
 
 All notable changes to A.G.N.E.S. (Adaptive Grid Neural Engineering System) are documented in this file.
 
+# v4.3 (2026-12-22)
+
+# Added
+- Grouped split (`--split grouped`) that keeps permuted copies of an operating point together
+- `artifacts/split_comparison.json` and `scripts/check_split_leakage.py`, which measure the leakage in the random split
+- Code walkthrough in `docs/WALKTHROUGH.md` and explanatory notes in every module
+- Command line options, unit tests and continuous integration
+
+# Changed
+- Split the single 3,552-line script into the `agnes` package. Results match v4.2 on a reduced test run
+- Moved the dataset to `data/`
+- Rewrote the README using the numbers saved in `artifacts/`, and added known limitations
+
+# Fixed
+- Bootstrap p-value can no longer exceed 1
+
 # v4.2 (2026-05-12)
 
 # Added

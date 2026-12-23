@@ -1,4 +1,9 @@
-"""Command line entry point: python -m agnes"""
+"""Command line entry point: python -m agnes
+
+What it does: Turns options such as --split grouped into a Config, then runs the pipeline.
+Changed from v4.2: New. v4.2 had no options, so changing a setting meant editing the script.
+Why: You can try a setting without touching code, and the command records what you ran.
+"""
 
 from __future__ import annotations
 

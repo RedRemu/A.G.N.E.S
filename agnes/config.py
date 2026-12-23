@@ -1,4 +1,11 @@
-"""Pipeline configuration."""
+"""Pipeline configuration.
+
+What it does: Holds every setting in one place: seeds, split sizes, drift strength,
+    thresholds.
+Changed from v4.2: Added split_strategy. data_filename became data_path because the data
+    moved to data/.
+Why: With no numbers buried in the code, two runs can be compared by their settings alone.
+"""
 
 from __future__ import annotations
 

@@ -1,9 +1,10 @@
 """Train, validation and test splitting.
 
-The augmented dataset holds six copies of each simulated operating point: the
-three consumer nodes are interchangeable, so each row also appears with nodes
-2 to 4 reordered. A row-wise random split puts copies of the same point on both
-sides of the split. A grouped split keeps all six copies together.
+What it does: Decides which rows the model trains on and which it is tested on.
+Changed from v4.2: New file. The random split is the original one. The grouped split is new.
+Why: The dataset holds 10,000 grid setups, each stored six times with nodes 2 to 4 reordered
+    (3 x 2 x 1 = 6 orderings). A random split puts copies of one setup on both sides, so the
+    model is tested on setups it has already seen. A grouped split keeps all six together.
 """
 
 from __future__ import annotations
@@ -19,6 +20,8 @@ def operating_point_groups(X_raw: pd.DataFrame) -> np.ndarray:
     """Give every row an id shared by all node permutations of the same point."""
     tau = X_raw[["tau2", "tau3", "tau4"]].to_numpy(float)
     g = X_raw[["g2", "g3", "g4"]].to_numpy(float)
+    # Sorting removes the order of nodes 2 to 4, so all six copies produce the same key.
+    # Node 1 is the producer and never moves, so it is not sorted.
     key = np.column_stack(
         [
             X_raw["tau1"],

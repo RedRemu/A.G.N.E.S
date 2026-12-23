@@ -1,4 +1,10 @@
-"""Physics-informed feature engineering and feature selection."""
+"""Physics-informed feature engineering and feature selection.
+
+What it does: Builds 48 features from the 12 raw inputs, then RFECV removes the weak ones.
+Changed from v4.2: Moved unchanged.
+Why: Features such as tau * g hand the model a physical relationship it would otherwise have
+    to discover.
+"""
 
 from __future__ import annotations
 
@@ -33,6 +39,7 @@ def engineer_features(X: pd.DataFrame) -> pd.DataFrame:
             safe_tau = Xn[tc].replace(0, 1e-9)
             Xn[f"D_eff_{i}"] = Xn[gc] / safe_tau  # Effective damping
             Xn[f"R_{i}"] = 1.0 / safe_tau  # Responsiveness
+            # Slow reaction (high tau) with strong price response (high g) overshoots and oscillates.
             Xn[f"F_gain_{i}"] = Xn[tc] * Xn[gc]  # (v4) Feedback gain
 
         g_mean_row = Xn[g_cols].mean(axis=1)

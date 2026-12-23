@@ -1,4 +1,10 @@
-"""Dataset loading."""
+"""Dataset loading.
+
+What it does: Reads the spreadsheet and returns inputs X and labels y (1 = unstable).
+Changed from v4.2: Moved unchanged.
+Why: stab and stabf are dropped from X because they are the answer. Leaving them in would be
+    cheating.
+"""
 
 from __future__ import annotations
 

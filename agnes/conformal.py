@@ -1,4 +1,10 @@
-"""Split conformal prediction."""
+"""Split conformal prediction.
+
+What it does: Returns a set of possible labels for each sample instead of a single guess.
+Changed from v4.2: Moved unchanged.
+Why: It gives a coverage promise, but only while new data looks like the calibration data.
+    Drift breaks it.
+"""
 
 from __future__ import annotations
 
@@ -18,6 +24,7 @@ def conformal_prediction(y_cal, p_cal, p_test, alpha=0.05):
     # Quantile (with finite-sample correction)
     n = len(scores)
     q_level = np.ceil((n + 1) * (1 - alpha)) / n
+    # q_hat is how "wrong" the model may look and still have its label kept in the set.
     q_hat = np.quantile(scores, min(q_level, 1.0))
 
     # Test: build prediction sets
