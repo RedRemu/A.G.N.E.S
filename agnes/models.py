@@ -1,4 +1,11 @@
-"""Base learners, probability calibration and the stacking hybrid."""
+"""Base learners, probability calibration and the stacking hybrid.
+
+What it does: Defines the four base models, corrects their probabilities, and combines SVM
+    and RF.
+Changed from v4.2: The hybrid used to read a global CFG for its thread count. It now reads
+    it from the RF it was given.
+Why: A class that depends on a hidden global is hard to test and reuse.
+"""
 
 from __future__ import annotations
 
@@ -127,6 +134,8 @@ class StackingHybridSVMRF(BaseEstimator, ClassifierMixin):
     def fit(self, X_train, y_train, X_val, y_val):
         n = len(X_train)
         cv = StratifiedKFold(n_splits=self.cv_folds, shuffle=True, random_state=self.random_state)
+        # Out-of-fold: each training row is predicted by a model that never saw it. Otherwise the
+        # meta-learner would learn from overconfident predictions.
         oof_svm = np.zeros(n)
         oof_rf = np.zeros(n)
 
@@ -169,12 +178,14 @@ class StackingHybridSVMRF(BaseEstimator, ClassifierMixin):
             rf_f.fit(X_tr, y_tr)
             oof_rf[val_idx] = rf_f.predict_proba(X_va)[:, 1]
 
+        # The fold models were only for training the meta-learner. Refit on all training data for use.
         self.svm_model.fit(X_train, y_train)
         self.rf_model.fit(X_train, y_train)
 
         self.cal_svm_ = _make_calibrated(self.svm_model, "sigmoid", X_val, y_val)
         self.cal_rf_ = _make_calibrated(self.rf_model, "isotonic", X_val, y_val)
 
+        # The meta-learner is a logistic regression that decides how far to trust each model.
         meta_train = np.column_stack([oof_svm, oof_rf])
         if self.use_top_features:
             for col in ["g_mean", "tau_mean"]:

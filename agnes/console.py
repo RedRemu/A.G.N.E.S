@@ -1,4 +1,10 @@
-"""Console formatting helpers."""
+"""Console formatting helpers.
+
+What it does: Prints the banner, section titles and tables you see during a run.
+Changed from v4.2: Moved unchanged, except that the version comes from agnes/__init__.py and
+    the student number is gone.
+Why: Keeps display code away from the science.
+"""
 
 from __future__ import annotations
 

@@ -1,4 +1,10 @@
-"""Metrics, thresholds, significance testing and learning curves."""
+"""Metrics, thresholds, significance testing and learning curves.
+
+What it does: Scores predictions and picks decision thresholds.
+Changed from v4.2: Moved, with one fix: the bootstrap p-value is capped at 1.
+Why: The old formula counted ties on both sides and could return 1.88, which is not a valid
+    probability.
+"""
 
 from __future__ import annotations
 
@@ -31,6 +37,7 @@ def expected_calibration_error(y_true, p, n_bins=15):
     probability outputs.
     """
     bins = np.linspace(0, 1, n_bins + 1)
+    # Of the cases given about 80% risk, about 80% should be unstable. ECE measures the gap.
     ece = 0.0
     for b in range(len(bins) - 1):
         lo, hi = bins[b], bins[b + 1]

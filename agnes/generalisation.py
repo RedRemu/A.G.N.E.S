@@ -1,4 +1,10 @@
-"""Synthetic DSGC data and cross-regime validation."""
+"""Synthetic DSGC data and cross-regime validation.
+
+What it does: Tests on generated operating points, and on a regime the model was not trained
+    on.
+Changed from v4.2: Moved unchanged.
+Why: Checks whether the model learned the physics or only the range of its training data.
+"""
 
 from __future__ import annotations
 

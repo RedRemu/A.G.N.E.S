@@ -1,4 +1,9 @@
-"""Publication figures built from pipeline outputs."""
+"""Publication figures built from pipeline outputs.
+
+What it does: Draws the 19 numbered figures.
+Changed from v4.2: Moved unchanged.
+Why: At nearly 500 lines, plotting was hiding the science when it shared a file with it.
+"""
 
 from __future__ import annotations
 

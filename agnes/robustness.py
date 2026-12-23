@@ -1,4 +1,11 @@
-"""Noise, out-of-distribution, boundary and adversarial stress tests."""
+"""Noise, out-of-distribution, boundary and adversarial stress tests.
+
+What it does: Disturbs the inputs in different ways and measures how much the predictions
+    change.
+Changed from v4.2: Moved unchanged. These functions were in two separate parts of v4.2.
+Why: A model can score well on clean data and still fall apart when sensors are slightly
+    wrong.
+"""
 
 from __future__ import annotations
 
@@ -70,6 +77,9 @@ def fgsm_adversarial_test(X_test, y_test, predict_fn, epsilons, feature_names, r
     eps_fd = 0.001  # finite-difference step
 
     # Compute gradients for all features (vectorised per feature)
+    # A Random Forest has no usable gradient, so nudge each feature and see how the output moves.
+    # Trees are step functions, so most nudges change nothing. That is why RF looks almost immune:
+    # partly real robustness, partly an attack that cannot see where to push.
     p_base = predict_fn(X_test)
     grads = np.zeros((n, len(feature_names)))
 

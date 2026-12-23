@@ -1,4 +1,9 @@
-"""SHAP explainability, including stability under drift."""
+"""SHAP explainability, including stability under drift.
+
+What it does: Measures how much each feature pushes the tree models towards a prediction.
+Changed from v4.2: Moved unchanged. The two functions sat about 330 lines apart in v4.2.
+Why: If F_gain stays on top under drift, the model is still relying on the same physics.
+"""
 
 from __future__ import annotations
 

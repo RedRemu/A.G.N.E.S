@@ -1,4 +1,10 @@
-"""Streaming deployment simulation with drift and sensor corruption."""
+"""Streaming deployment simulation with drift and sensor corruption.
+
+What it does: Replays the test set as 120 batches, shifts tau and g, then corrupts the
+    readings.
+Changed from v4.2: Moved unchanged.
+Why: It imitates deployment. Limit: labels are not recomputed after tau and g are shifted.
+"""
 
 from __future__ import annotations
 
@@ -54,6 +60,7 @@ def streaming_simulation(X_raw_test, y_test, predict_fns, feature_names, conform
         drift_type = "none"
 
         if b >= cfg.stream_drift_start_batch:
+            # y_batch keeps its original labels here. Real drift could change the true stability too.
             # Gradual tau drift (aging inverters)
             progress = min((b - cfg.stream_drift_start_batch) / max(n_batches - cfg.stream_drift_start_batch, 1), 1.0)
             drift_factor_tau = 1.0 + progress * (cfg.stream_drift_tau_factor - 1.0)

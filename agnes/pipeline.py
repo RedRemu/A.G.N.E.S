@@ -1,4 +1,10 @@
-"""End-to-end A.G.N.E.S. pipeline: each stage is one method, run in order."""
+"""End-to-end A.G.N.E.S. pipeline: each stage is one method, run in order.
+
+What it does: Runs the study from loading data to saving results. Start reading at STAGES.
+Changed from v4.2: This was main(), one function of nearly 900 lines. It is now a class with
+    27 short stages.
+Why: Each stage can be read, found and debugged alone. Results are shared through self.
+"""
 
 from __future__ import annotations
 

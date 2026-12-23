@@ -60,6 +60,8 @@ The features come from Decentral Smart Grid Control physics, using reaction time
 
 ## Quick start
 
+Needs Python 3.13 or newer. Tested on 3.13 and 3.14.
+
 ```bash
 git clone https://github.com/RedRemu/A.G.N.E.S.git
 cd A.G.N.E.S
@@ -84,7 +86,10 @@ The full run tunes three models and can take a while. For a faster run, use `--t
 | `agnes/robustness.py`, `streaming.py`, `drift.py` | Stress tests, stream simulation and drift detectors |
 | `agnes/conformal.py`, `evaluation.py`, `explain.py` | Uncertainty, metrics and SHAP |
 | `artifacts/` | Published results and 19 numbered figures |
+| `docs/WALKTHROUGH.md` | Old code against new, with the reasons |
 | `tests/` | Unit tests, run on every push |
+
+New to the code? The [walkthrough](docs/WALKTHROUGH.md) maps the original script to this layout and explains what changed.
 
 ## Development
 
